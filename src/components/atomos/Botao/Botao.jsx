@@ -2,7 +2,7 @@ import Icone from '../Icones/Icones';
 import estilos from './Botao.module.css';
 
 /**
- * variante: 'escuro' | 'amarelo' | 'claro'
+ * variante: 'escuro' | 'amarelo' | 'claro' | 'contorno'
  * icone:    'seta' | 'setaDiagonal' | nenhum
  */
 export default function Botao({

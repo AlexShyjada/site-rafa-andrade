@@ -26,7 +26,9 @@ export default function Hero() {
             animate="visivel"
             custom={0}
           >
-            {hero.titulo[0]} <span className="destaque">{hero.titulo[1]}</span>
+            {hero.titulo[0]}
+            <br />
+            {hero.titulo[1]} <span className="destaque">{hero.titulo[2]}</span>
           </motion.h1>
 
           <motion.p
@@ -66,12 +68,14 @@ export default function Hero() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={estilos.mapa} src={hero.mapa} alt="" width={1383} height={1458} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={estilos.retrato}
-            src={hero.imagem}
-            alt="Rafa Andrade, candidato a deputado estadual pela Bahia"
-            width={490}
-            height={687}
+            src={hero.retrato}
+            alt="Rafa Andrade, candidato a deputado estadual pela Bahia, de braços cruzados e paletó preto"
+            width={1060}
+            height={1292}
           />
         </motion.div>
       </div>

@@ -1,72 +1,102 @@
 .faixa {
-  background: var(--amarelo);
-  color: var(--preto);
-  overflow: hidden;
-  border-block: 1px solid rgba(20, 20, 20, 0.08);
-}
-
-.trilho {
   display: flex;
-  width: max-content;
-  animation: correr 48s linear infinite;
+  align-items: center;
+  height: 92px;
+  background: var(--preto);
+  color: #f7f4ea;
+  border-top: 1px solid #3a3935;
 }
 
-.faixa:hover .trilho {
-  animation-play-state: paused;
+.janela {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 .fita {
   display: flex;
-  flex: 0 0 auto;
+  flex: none;
+  animation: correr 80s linear infinite;
 }
 
-.bloco {
-  display: flex;
-  align-items: center;
+.fita li {
+  border-left: 1px solid #3a3935;
+}
+
+.janela:hover .fita,
+.janela:focus-within .fita,
+.pausado .fita {
+  animation-play-state: paused;
 }
 
 .item {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding-block: 16px;
-  padding-right: 14px;
-  font-size: 20px;
-  letter-spacing: -0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 32px;
   white-space: nowrap;
 }
 
-.separador {
-  flex: 0 0 auto;
-  width: auto;
-  height: 21px;
+.item b {
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+.item span {
+  font-size: 15px;
+  color: var(--amarelo);
+}
+
+.item:hover b {
+  text-decoration: underline 3px var(--amarelo);
+  text-underline-offset: 7px;
+}
+
+.faixa :focus-visible {
+  outline-offset: -3px;
+}
+
+.pausa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-inline: clamp(8px, 2vw, 24px);
 }
 
 @keyframes correr {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translateX(-100%);
   }
 }
 
-@media (max-width: 809px) {
+@media (max-width: 900px) {
+  .faixa {
+    height: 70px;
+  }
   .item {
-    font-size: 15px;
-    gap: 10px;
-    padding-block: 12px;
+    gap: 9px;
+    padding: 12px 20px;
   }
-  .separador {
-    height: 17px;
-  }
-  .trilho {
-    animation-duration: 32s;
+  .item b {
+    font-size: 20px;
   }
 }
 
+/* parada, a faixa vira uma lista que a pessoa rola com o dedo */
 @media (prefers-reduced-motion: reduce) {
-  .trilho {
+  .fita {
     animation: none;
+  }
+  .janela {
+    overflow-x: auto;
+  }
+  .pausa,
+  .fita[aria-hidden='true'] {
+    display: none;
   }
 }
