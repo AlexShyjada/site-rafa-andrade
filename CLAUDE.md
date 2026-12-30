@@ -18,7 +18,7 @@ npm run lint      # next lint — see caveat below
 
 There is no test suite in this repo. `npm run lint` is effectively unconfigured: there is no ESLint config or `eslint` dependency, so `next lint` will prompt to set one up interactively rather than lint anything.
 
-All images are local and committed — nothing is loaded from an external host: `public/imagens` (hero portrait `hero.png`, grupos background `grupos-fundo.png`, share preview `og.png` at 1200×600, logos/SVGs), `public/bandeiras` (one country-flag SVG per ISO code, e.g. `br.svg`, used by `BandeiraPais`; `AC` and `TA` have no file and fall back to the ISO letters), plus the favicon set in `public/`. The favicon set (`icon.svg`, `favicon.ico`, `favicon-{16,32,48}x{16,32,48}.png`, `apple-touch-icon.png`, `android-chrome-*.png` incl. a maskable one, `mstile-150x150.png`) is wired up in the `metadata` export of `src/app/layout.jsx`, as are the Open Graph/Twitter preview tags. `og:image` must be an absolute URL, so `generateMetadata` in `src/app/layout.jsx` builds `metadataBase` per request from `NEXT_PUBLIC_SITE_URL` (optional override, see `.env.example`), else the request's `X-Forwarded-Host`/`Host` + `X-Forwarded-Proto` — there is deliberately no hardcoded domain (this makes `/` render on demand instead of static). Note `next dev` always resolves social images against `http://localhost:<PORT>` (Next hardcodes that in development), so the real host only shows up under `next build` + `next start`. The PWA manifest is `src/app/manifest.js`. The master artwork is `public/imagens/icone.svg` (489×512); `public/icon.svg` is the same drawing with a square viewBox, and every PNG/ICO was rasterized from it (transparent for browser tabs, white background for iOS/Android/Windows tiles).
+All images are local and committed — nothing is loaded from an external host: `public/imagens` (hero portrait `hero-retrato.webp`, map `hero-mapa.webp` and texture `hero-grao.webp`, grupos background `grupos-fundo.png`, share preview `og.png` at 1200×600, logos/SVGs), `public/bandeiras` (one country-flag SVG per ISO code, e.g. `br.svg`, used by `BandeiraPais`; `AC` and `TA` have no file and fall back to the ISO letters), plus the favicon set in `public/`. The favicon set (`icon.svg`, `favicon.ico`, `favicon-{16,32,48}x{16,32,48}.png`, `apple-touch-icon.png`, `android-chrome-*.png` incl. a maskable one, `mstile-150x150.png`) is wired up in the `metadata` export of `src/app/layout.jsx`, as are the Open Graph/Twitter preview tags. `og:image` must be an absolute URL, so `generateMetadata` in `src/app/layout.jsx` builds `metadataBase` per request from `NEXT_PUBLIC_SITE_URL` (optional override, see `.env.example`), else the request's `X-Forwarded-Host`/`Host` + `X-Forwarded-Proto` — there is deliberately no hardcoded domain (this makes `/` render on demand instead of static). Note `next dev` always resolves social images against `http://localhost:<PORT>` (Next hardcodes that in development), so the real host only shows up under `next build` + `next start`. The PWA manifest is `src/app/manifest.js`. The master artwork is `public/imagens/icone.svg` (489×512); `public/icon.svg` is the same drawing with a square viewBox, and every PNG/ICO was rasterized from it (transparent for browser tabs, white background for iOS/Android/Windows tiles).
 
 ## Architecture
 
@@ -44,17 +44,17 @@ All images are local and committed — nothing is loaded from an external host: 
 **Responsive breakpoints mirror the original Framer site exactly** and are intentional, not arbitrary: desktop ≥1220px, tablet 810–1219px, mobile ≤809px, with the nav collapsing to a hamburger below 900px. Preserve these when touching layout CSS. The 1219px edge is measured from the original site's own media queries (`(max-width: 1219px) and (min-width: 810px)`), not rounded to 1200 — an earlier version of this repo used 1199px and left a 20px band rendering the desktop layout at tablet widths.
 
 At tablet the layout is not just a narrower desktop; it changes shape, matching the original:
-- **Hero** stacks and centers — portrait (490×687) on top via `order: -1`, then centered title (64px), paragraph and buttons in a row.
+- **Hero** has its own breakpoints: side by side from 1024px up (and on phones in landscape); below that the portrait goes on top (`order: -1`), its base fades into the background with a mask, and the title enters over it. The title is always exactly two lines.
 - **Propostas** goes to 3 columns (not 2), section titles drop to 48px. At mobile the cards become a carousel (see `Carrossel`).
 - **Doacao** stacks — centered text above, 390px card below.
-- **Botao** keeps its full desktop size (56px tall, 20px type); it only shrinks at mobile. The Hero buttons (`.botoes > .botao` in `Hero.module.css`) are extra compact at mobile — 40px tall, 14px type, side by side — matching the Framer site.
-- The Hero has an 8px yellow `border-top` right under the fixed header (the hero uses `margin-top: var(--altura-header)` instead of top padding so the border isn't hidden behind the header).
+- **Botao** keeps its full desktop size (56px tall, 20px type); it only shrinks at mobile.
+- The Hero uses `margin-top: var(--altura-header)` to clear the fixed header.
 - Section `h2` sizes are shared: `Propostas` and `Cadastros` titles both use 64px desktop / 48px tablet / 34px mobile.
 
 **Animation conventions:**
 - `Revelar` (`src/components/atomos/Revelar/Revelar.jsx`) is the shared scroll-reveal wrapper (fade + rise, once per element, staggerable via `atraso`) — reach for it instead of writing bespoke `whileInView` logic in a section.
 - All motion respects `prefers-reduced-motion` (see `useReducedMotion` usage in `Revelar`); keep that guarantee when adding new animations.
-- The ticker marquee is pure CSS (not Framer Motion), pausing on hover.
+- The ticker marquee is pure CSS (not Framer Motion). It pauses on hover, on focus and with its own button. Each item opens the proposal in `LeitorPropostas` through the `abrir-proposta` window event, handled in `Propostas`.
 
 **Path alias:** `@/*` maps to `src/*` (see `jsconfig.json`).
 

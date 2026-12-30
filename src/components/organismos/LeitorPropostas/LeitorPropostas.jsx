@@ -47,7 +47,7 @@ export default function LeitorPropostas({ item, onFechar }) {
 
 function Leitor({ item, onFechar }) {
   const { livro, paginas, indice, titulo } = item;
-  const [pagina, setPagina] = useState(1);
+  const [pagina, setPagina] = useState(item.inicio || 1);
   const [sumario, setSumario] = useState(false);
   const [direcao, setDirecao] = useState(0);
   const caixa = useRef(null);

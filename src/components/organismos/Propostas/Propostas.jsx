@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Etiqueta from '@/components/atomos/Etiqueta/Etiqueta';
 import Icone from '@/components/atomos/Icones/Icones';
 import Revelar from '@/components/atomos/Revelar/Revelar';
@@ -12,6 +12,16 @@ import estilos from './Propostas.module.css';
 
 export default function Propostas() {
   const [aberto, setAberto] = useState(null);
+
+  // a faixa abaixo do hero pede para abrir um caderno já na página da proposta
+  useEffect(() => {
+    const abrir = ({ detail }) => {
+      const item = propostas.itens.find((i) => i.livro === detail.livro);
+      if (item) setAberto({ ...item, inicio: detail.pagina });
+    };
+    window.addEventListener('abrir-proposta', abrir);
+    return () => window.removeEventListener('abrir-proposta', abrir);
+  }, []);
 
   return (
     <section className={estilos.secao} id="propostas">

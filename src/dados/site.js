@@ -27,17 +27,29 @@ export const navegacao = [
 export const ctaDoacao = { rotulo: 'Doe para campanha', href: '#faca-uma-doacao' };
 
 export const hero = {
-  titulo: ['Coragem para defender', 'a Bahia!'],
+  titulo: ['Coragem para', 'defender', 'a Bahia!'],
   texto:
     'Sou da nova geração que é preparada para combater privilégios, fortalecer a segurança pública, defender a liberdade econômica e representar quem realmente trabalha.',
   botoes: [
-    { rotulo: 'Conhecer propostas', href: '#propostas', variante: 'escuro' },
-    { rotulo: 'Quero apoiar', href: '#faca-uma-doacao', variante: 'amarelo' }
+    { rotulo: 'Conhecer propostas', href: '#propostas', variante: 'amarelo' },
+    { rotulo: 'Quero apoiar', href: '#faca-uma-doacao', variante: 'contorno' }
   ],
-  imagem: '/imagens/hero.png'
+  retrato: '/imagens/hero-retrato.webp',
+  mapa: '/imagens/hero-mapa.webp'
 };
 
-export const ticker = ['Candidato a Deputado Estadual', '14014', 'Por uma Bahia Gloriosa!'];
+// Faixa abaixo do hero: propostas reais, com o tema de cada uma. `livro` e
+// `pagina` apontam para o caderno em `propostas.itens`, aberto ao clicar.
+export const ticker = [
+  { proposta: 'IPVA Produtivo', tema: 'Economia', livro: 'economia', pagina: 1 },
+  { proposta: 'Escola sem Medo', tema: 'Educação', livro: 'educacao', pagina: 23 },
+  { proposta: 'Raio-X das Estradas', tema: 'Infraestrutura e Habitação', livro: 'infra', pagina: 8 },
+  { proposta: 'CPI da Fila da Morte', tema: 'CPIs', livro: 'cpis', pagina: 3 },
+  { proposta: 'Campo Conectado', tema: 'Agro e Meio Ambiente', livro: 'agro', pagina: 6 },
+  { proposta: 'Emenda às Claras', tema: 'Gestão Pública', livro: 'gestao', pagina: 15 },
+  { proposta: 'Fraude Tem Dono', tema: 'Pró-Consumidor', livro: 'consumidor', pagina: 5 },
+  { proposta: 'Museus Vivos', tema: 'Cultura', livro: 'culturais', pagina: 9 }
+];
 
 // Cada card abre o PDF de propostas correspondente num leitor em modal (estilo
 // e-book) que desenha o PDF original, em vetor, com pdf.js. O arquivo fica em
